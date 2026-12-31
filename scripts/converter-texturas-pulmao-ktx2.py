@@ -9,7 +9,7 @@ Critério adotado depois da comparação de variantes:
 - baseColor, metallicRoughness/occlusion e specular: ETC1S, 2048
 - normal: UASTC com zstd e RDO, reduzido para 1024
 Essa combinação ficou abaixo de 5 MB e de 45 MiB. As variantes com normal
-UASTC em 2048 ficaram entre 8 e 14 MB.
+UASTC em 2048 ficaram entre 8,70 MB e 14,51 MB.
 
 Dependências externas: ffmpeg (WebP → PNG) e toktx do KTX-Software.
 O arquivo original deve ser guardado antes, por exemplo em
