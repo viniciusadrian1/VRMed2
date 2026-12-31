@@ -1,0 +1,21 @@
+{
+  "prazo": "2027-06-30",
+  "motivo": "Estes GLBs já excediam o orçamento estimado do Quest 2 ou do Quest 3 a 72 Hz antes deste PR. A lista evita quebrar o CI enquanto a otimização segue. Um modelo novo acima do limite, um arquivo inválido ou o prazo vencido falham a checagem. Modelos com licença NC ou ND não devem ser modificados sem autorização.",
+  "modelos": [
+    "public/models/organs/cranio.glb",
+    "public/models/organs/larynx_muscles.glb",
+    "public/models/organs/parapharyngeal.glb",
+    "public/models/organs/pelvis_ligaments.glb",
+    "public/models/organs/pharynx.glb",
+    "public/models/pathological/rim.glb",
+    "public/models/props/dr-caloni.glb",
+    "public/models/props/dr-chefe.glb",
+    "public/models/props/dra-reis.glb",
+    "public/models/systems/angiology.glb",
+    "public/models/systems/arthrology.glb",
+    "public/models/systems/muscular_insertions.glb",
+    "public/models/systems/myology.glb",
+    "public/models/systems/neurology.glb",
+    "public/models/systems/splanchnology.glb"
+  ]
+}

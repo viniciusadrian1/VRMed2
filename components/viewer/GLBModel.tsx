@@ -2,22 +2,15 @@
 
 import { useEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { disposeMaterials } from "@/lib/model-utils";
 import { aplicarMaterialOsso } from "@/lib/material-osso";
 import { useVRMedStore } from "@/lib/store";
 import type { OrganDefinition } from "@/types";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 /**
- * Caminho local do decodificador Draco (servido de /public/draco).
- * Hospedar os arquivos localmente evita depender de uma CDN externa — o
- * visualizador funciona offline e não quebra se a CDN estiver indisponível.
- */
-const DRACO_DECODER_PATH = "/draco/";
-
-/**
- * Carrega um modelo `.glb` via useGLTF (com suporte a Draco).
+ * Carrega um modelo `.glb` via useGLTFVrmed (Draco e KTX2/Basis locais).
  * A cena é clonada para isolar esta instância do cache do loader; os materiais
  * clonados são liberados ao desmontar, cumprindo o requisito de `dispose()`.
  */
@@ -31,7 +24,7 @@ export function GLBModel({
   /** Modelo que se separa em partes pela animação do arquivo (o crânio). */
   explosao?: OrganDefinition["explosao"];
 }) {
-  const gltf = useGLTF(path, DRACO_DECODER_PATH);
+  const gltf = useGLTFVrmed(path);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   const invalidate = useThree((s) => s.invalidate);
   const ateSegundos = explosao?.ateSegundos;

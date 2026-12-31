@@ -1,12 +1,12 @@
 "use client";
 
 import { Suspense, useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 function PisoAutorado({ sala }: { sala: "hospital" | "escola" }) {
-  const gltf = useGLTF(sala === "hospital"
+  const gltf = useGLTFVrmed(sala === "hospital"
     ? "/models/props/piso-hospital-direcao.glb" : "/models/props/piso-escola-direcao.glb");
   const cena = useMemo(() => {
     const clone = gltf.scene.clone(true);

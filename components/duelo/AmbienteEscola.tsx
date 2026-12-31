@@ -2,7 +2,7 @@
 
 import { Suspense, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useGLTF, useTexture } from "@react-three/drei";
+import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { Text3D } from "@/components/arena/ui3d";
 import { BotaoDuelo as Button3D } from "./tipografia";
@@ -16,6 +16,7 @@ import { SinalizacaoCenario } from "./SinalizacaoCenario";
 import { PisoCenario } from "./PisoCenario";
 import { useReflexosCenario } from "./useReflexosCenario";
 import { SalaEscolaRevisao } from "./SalaEscolaRevisao";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 const CENARIO = "/models/props/escola-medicina-direcao.glb";
 const ESQUELETO = "/models/props/esqueleto-estudo.glb";
@@ -23,7 +24,7 @@ const PRANCHA = "/models/props/esqueleto-prancha.png";
 const SEM_RAYCAST = () => null;
 
 function SalaAutoral() {
-  const gltf = useGLTF(CENARIO);
+  const gltf = useGLTFVrmed(CENARIO);
   const cena = useMemo(() => {
     const clone = gltf.scene.clone(true);
     clone.traverse((o) => { if (o instanceof THREE.Mesh) o.raycast = SEM_RAYCAST; });
@@ -35,7 +36,7 @@ function SalaAutoral() {
 
 /** Clone com escala uniforme; não decima nem altera malhas anatômicas. */
 function ModeloExposto({ url, altura }: { url: string; altura: number }) {
-  const gltf = useGLTF(url, "/draco/");
+  const gltf = useGLTFVrmed(url);
   const modelo = useMemo(() => {
     const cena = gltf.scene.clone(true);
     cena.updateMatrixWorld(true);

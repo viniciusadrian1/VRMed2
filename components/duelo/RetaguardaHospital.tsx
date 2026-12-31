@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
+
 import * as THREE from "three";
 import { FaixaReativa } from "./ArenaMedica";
 import { TelaoDuelo } from "./TelaoDuelo";
 import { useEstadoArena } from "./EstadoArena";
 import { monitorDoAmbiente } from "@/lib/monitor-ambiente";
 import { useReflexosCenario } from "./useReflexosCenario";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 const CAMINHO = "/models/props/retaguarda-arena-acabada.glb";
 const SEM_RAYCAST = () => null;
@@ -15,7 +16,7 @@ const SEM_RAYCAST = () => null;
 /** Oito malhas de cenário autoral; todas fora da circulação e sem interação. */
 export function RetaguardaHospital() {
   const monitor = monitorDoAmbiente(useEstadoArena());
-  const gltf = useGLTF(CAMINHO);
+  const gltf = useGLTFVrmed(CAMINHO);
   const cena = useMemo(() => {
     const clone = gltf.scene.clone(true);
     clone.traverse((obj) => { if (obj instanceof THREE.Mesh) obj.raycast = SEM_RAYCAST; });
@@ -35,4 +36,4 @@ export function RetaguardaHospital() {
   </group>;
 }
 
-useGLTF.preload(CAMINHO);
+useGLTFVrmed.preload(CAMINHO);

@@ -2,9 +2,10 @@
 
 import { Suspense, useMemo } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Center, ContactShadows, OrbitControls, useGLTF } from "@react-three/drei";
+import { Center, ContactShadows, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { SafeEnvironment } from "@/components/viewer/SafeEnvironment";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 const CORACAO = "/models/healthy/coracao.glb";
 
@@ -14,7 +15,7 @@ const CORACAO = "/models/healthy/coracao.glb";
  * fica com o OrbitControls.
  */
 function CoracaoModel() {
-  const { scene } = useGLTF(CORACAO, "/draco/");
+  const { scene } = useGLTFVrmed(CORACAO);
 
   // Clona (não contamina o cache do useGLTF) e mede para escalar ao quadro.
   const { objeto, escala } = useMemo(() => {
@@ -82,4 +83,4 @@ export function HeroCanvas({ active }: { active: boolean }) {
   );
 }
 
-useGLTF.preload(CORACAO, "/draco/");
+useGLTFVrmed.preload(CORACAO);

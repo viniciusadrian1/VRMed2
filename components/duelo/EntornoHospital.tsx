@@ -1,15 +1,16 @@
 "use client";
 
 import { useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
+
 import * as THREE from "three";
 import { useReflexosCenario } from "./useReflexosCenario";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 const CAMINHO = "/models/props/entorno-arena-direcao.glb";
 
 /** Oito malhas agrupadas por material; equipamentos autorais em escala métrica. */
 export function EntornoHospital() {
-  const gltf = useGLTF(CAMINHO);
+  const gltf = useGLTFVrmed(CAMINHO);
   const cena = useMemo(() => {
     const clone = gltf.scene.clone(true);
     clone.traverse((obj) => {
@@ -21,4 +22,4 @@ export function EntornoHospital() {
   return <group pointerEvents="none"><primitive object={cena} dispose={null} /></group>;
 }
 
-useGLTF.preload(CAMINHO);
+useGLTFVrmed.preload(CAMINHO);

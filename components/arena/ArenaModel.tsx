@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { useGLTF } from "@react-three/drei";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import * as THREE from "three";
 import {
@@ -13,9 +12,7 @@ import { XRManipulation } from "@/components/viewer/XRManipulation";
 import { ARENA_COLORS } from "./ui3d";
 import type { ArenaStructure } from "./types";
 import { deveAcionarBotao3D } from "@/lib/botao3d-interacao";
-
-/** Decodificador Draco local — o mesmo do visualizador, funciona offline. */
-const DRACO_PATH = "/draco/";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 /**
  * Modelo da Arena: carrega o GLB, extrai as estruturas nomeadas e responde
@@ -50,7 +47,7 @@ export function ArenaModel({
   /** Giro lento de vitrine (modo ocioso). */
   spinning?: boolean;
 }) {
-  const gltf = useGLTF(path, DRACO_PATH);
+  const gltf = useGLTFVrmed(path);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
 
   const pivot = useRef<THREE.Group>(null);
@@ -216,5 +213,5 @@ export function ArenaModel({
 
 // Pré-carrega os modelos das duas fases: a troca Laringe→Fígado acontece no
 // meio da partida, e ninguém deve esperar download/decodificação de headset.
-useGLTF.preload("/models/organs/larynx.glb", DRACO_PATH);
-useGLTF.preload("/models/healthy/figado.glb", DRACO_PATH);
+useGLTFVrmed.preload("/models/organs/larynx.glb");
+useGLTFVrmed.preload("/models/healthy/figado.glb");

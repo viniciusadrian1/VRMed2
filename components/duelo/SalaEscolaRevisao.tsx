@@ -1,9 +1,10 @@
 "use client";
 
 import { useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
+
 import * as THREE from "three";
 import { useReflexosCenario } from "./useReflexosCenario";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 function Reflexos({ cena }: { cena: THREE.Object3D }) {
   useReflexosCenario(cena);
@@ -11,7 +12,7 @@ function Reflexos({ cena }: { cena: THREE.Object3D }) {
 }
 
 function Modelo({ url, reflexos = false }: { url: string; reflexos?: boolean }) {
-  const { scene } = useGLTF(url);
+  const { scene } = useGLTFVrmed(url);
   const cena = useMemo(() => {
     const clone = scene.clone(true);
     clone.traverse(obj => { if (obj instanceof THREE.Mesh) obj.raycast = () => null; });

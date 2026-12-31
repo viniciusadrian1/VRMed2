@@ -2,7 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal, useFrame, useThree } from "@react-three/fiber";
-import { useFBO, useGLTF } from "@react-three/drei";
+import { useFBO } from "@react-three/drei";
 import { Color, Group, PerspectiveCamera, Scene, UnsignedByteType } from "three";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Text3D } from "@/components/arena/ui3d";
@@ -10,11 +10,12 @@ import { normalizeContent } from "@/lib/model-utils";
 import { RESOLUCAO_MODELO_MONITOR, type VistaMonitor } from "@/lib/monitor-comparacao";
 import { renderizarModeloNoMonitor } from "@/lib/monitor-render";
 import type { Vec3 } from "@/types";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 export type EstadoModeloMonitor = "verificando" | "carregando" | "pronto" | "ausente" | "erro";
 
 function Anatomia({ caminho, pronto }: { caminho: string; pronto: () => void }) {
-  const { scene } = useGLTF(caminho, "/draco/");
+  const { scene } = useGLTFVrmed(caminho);
   // Transformações próprias, geometria e materiais do cache não são alterados.
   const modelo = useMemo(() => {
     const grupo = new Group(); grupo.add(scene.clone(true)); normalizeContent(grupo); return grupo;
@@ -87,7 +88,7 @@ export function ModeloNoMonitor({ caminho, vista, x, ponto, onEstado }: {
     return () => { clearTimeout(prazo); abort.abort(); };
   }, [caminho]);
   const pronto = useCallback(() => setEstado("pronto"), []);
-  const falhou = useCallback(() => { useGLTF.clear(caminho); setEstado("erro"); }, [caminho]);
+  const falhou = useCallback(() => { useGLTFVrmed.clear(caminho); setEstado("erro"); }, [caminho]);
   return <group>
     {(estado === "carregando" || estado === "pronto") && <ImagemModelo caminho={caminho} vista={vista} position={[x, .015, .0015]} pronto={pronto} falhou={falhou} ponto={ponto} />}
     {estado !== "pronto" && <Text3D tratamento="tela" position={[x, .015, .0025]} size={.024} maxWidth={.42}>

@@ -2,12 +2,13 @@
 
 import { Suspense, useEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
-import { OrbitControls, useGLTF } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import { useXR } from "@react-three/xr";
 import * as THREE from "three";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SalaInterativos } from "./SalaInterativos";
 import layout from "@/lib/sala-estudos-layout.json";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 /**
  * O quarto da Sala de Estudos — 100% geometria procedural (caixas, cilindros,
@@ -29,7 +30,7 @@ const TECLADO_GLB = "/models/props/teclado-mouse.glb";
  *  para 2,0m de comprimento (mesa lisa, sem gavetas: o esticão é invisível),
  *  Y/Z em 0.93 põem o tampo exatamente em y=0.765, a altura dos objetos. */
 function MesaGLB() {
-  const gltf = useGLTF(MESA_GLB, "/draco/");
+  const gltf = useGLTFVrmed(MESA_GLB);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   return (
     <group position={[0, 0, -1.9]} scale={[1.125, 0.93, 0.93]}>
@@ -41,7 +42,7 @@ function MesaGLB() {
 }
 
 function CadeiraGLB() {
-  const gltf = useGLTF(CADEIRA_GLB, "/draco/");
+  const gltf = useGLTFVrmed(CADEIRA_GLB);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   return (
     <group position={[0, 0, -1.15]} rotation={[0, Math.PI, 0]}>
@@ -57,7 +58,7 @@ function CadeiraGLB() {
 /** Teclado+mouse (um mesh só, em cm; base em y=-1.212): escala 0.01,
  *  assentado no tampo em frente ao monitor. Decoração — sem interação. */
 function TecladoMouseGLB() {
-  const gltf = useGLTF(TECLADO_GLB, "/draco/");
+  const gltf = useGLTFVrmed(TECLADO_GLB);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   return (
     <group position={[0, 0.765, -1.75]} scale={0.01}>
@@ -68,8 +69,8 @@ function TecladoMouseGLB() {
   );
 }
 
-useGLTF.preload(CADEIRA_GLB, "/draco/");
-useGLTF.preload(TECLADO_GLB, "/draco/");
+useGLTFVrmed.preload(CADEIRA_GLB);
+useGLTFVrmed.preload(TECLADO_GLB);
 
 /** Céu da janela: gradiente + sol + morros, desenhado uma vez em canvas. */
 function useCeuTexture(): THREE.CanvasTexture {
@@ -254,7 +255,7 @@ function EnquadrarCamera2D({ revisao }: { revisao: boolean }) {
  * OrbitControls só fora da sessão (regra do projeto: disputa a câmera do headset).
  */
 function BibliotecaRevisada() {
-  const { scene } = useGLTF(layout.ambiente);
+  const { scene } = useGLTFVrmed(layout.ambiente);
   const copia = useMemo(() => scene.clone(true), [scene]);
   return <group pointerEvents="none"><primitive object={copia} /></group>;
 }

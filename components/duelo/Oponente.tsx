@@ -2,11 +2,12 @@
 
 import { Suspense, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Billboard, useGLTF } from "@react-three/drei";
+import { Billboard } from "@react-three/drei";
 import * as THREE from "three";
 import { Text3D } from "@/components/arena/ui3d";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { disposeMaterials } from "@/lib/model-utils";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 export type HumorOponente = "idle" | "comemora" | "erra";
 export type TipoOponente = "iniciante" | "residente" | "especialista";
@@ -18,13 +19,13 @@ const MODELOS_BOTS: Record<TipoOponente, string> = {
 };
 
 // Pré-carrega o modelo já existente
-useGLTF.preload(MODELOS_BOTS.iniciante, "/draco/");
+useGLTFVrmed.preload(MODELOS_BOTS.iniciante);
 
 /**
  * Carrega o modelo 3D GLB correspondente ao médico selecionado.
  */
 function ModeloGLB({ url }: { url: string }) {
-  const gltf = useGLTF(url, "/draco/");
+  const gltf = useGLTFVrmed(url);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   useLayoutEffect(() => {
     scene.traverse((child) => {

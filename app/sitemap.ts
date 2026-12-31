@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/arena",
     "/history",
     "/privacidade",
+    "/creditos",
   ];
   return routes.map((path) => ({
     url: `${SITE_URL}${path}`,

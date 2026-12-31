@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
+
 import * as THREE from "three";
 import { Bloco, ConsoleArena, FaixaReativa, PalcoAnatomico } from "./ArenaMedica";
 import { useReflexosCenario } from "./useReflexosCenario";
 import { useEstadoArena } from "./EstadoArena";
 import { TelaoDuelo } from "./TelaoDuelo";
 import { monitorDoAmbiente } from "@/lib/monitor-ambiente";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 const AMBIENTE = "/models/props/arena-medica-revisao.glb";
 const PISO = "/models/props/piso-arena-revisao.glb";
@@ -18,7 +19,7 @@ function Reflexos({ cena }: { cena: THREE.Object3D }) {
 }
 
 function ModeloDecorativo({ caminho, reflexos = false }: { caminho: string; reflexos?: boolean }) {
-  const gltf = useGLTF(caminho);
+  const gltf = useGLTFVrmed(caminho);
   const cena = useMemo(() => {
     const clone = gltf.scene.clone(true);
     clone.traverse(obj => { if (obj instanceof THREE.Mesh) obj.raycast = () => null; });

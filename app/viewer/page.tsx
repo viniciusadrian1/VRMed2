@@ -13,6 +13,7 @@ import { ToolsPanel } from "@/components/viewer/ToolsPanel";
 import { ViewerControls } from "@/components/viewer/ViewerControls";
 import { ViewerLoader } from "@/components/viewer/ViewerLoader";
 import { XRButton } from "@/components/viewer/XRButton";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -96,6 +97,9 @@ export default function ViewerPage() {
       actions={
         <>
           <SaveSessionButton />
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/creditos">Créditos</Link>
+          </Button>
           <XRButton modo="ar" />
           <XRButton modo="vr" />
         </>

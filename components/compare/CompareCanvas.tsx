@@ -9,7 +9,7 @@ import {
   type RefObject,
 } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows, Text, useGLTF } from "@react-three/drei";
+import { ContactShadows, Text } from "@react-three/drei";
 import * as THREE from "three";
 import { normalizeContent } from "@/lib/model-utils";
 import { useMounted } from "@/hooks/use-mounted";
@@ -18,6 +18,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SafeEnvironment } from "@/components/viewer/SafeEnvironment";
 import { ComparePlaceholder } from "./ComparePlaceholder";
 import { SyncedCameras, type CameraSyncState } from "./SyncedCameras";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 function CompareLoading({ variant }: { variant: "healthy" | "pathological" }) {
   return (
@@ -52,7 +53,7 @@ function CompareLoading({ variant }: { variant: "healthy" | "pathological" }) {
 
 /** Carrega um modelo .glb e o normaliza para caber na cena. */
 function CompareGLB({ path }: { path: string }) {
-  const { scene } = useGLTF(path, "/draco/");
+  const { scene } = useGLTFVrmed(path);
   const cloned = useMemo(() => scene.clone(true), [scene]);
   const ref = useRef<THREE.Group>(null);
 
@@ -112,7 +113,7 @@ function CompareModel({
         key={path}
         fallback={<ComparePlaceholder variant={variant} />}
         onError={() => {
-          useGLTF.clear(path);
+          useGLTFVrmed.clear(path);
           onResolved?.("placeholder");
         }}
       >

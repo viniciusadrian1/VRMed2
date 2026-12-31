@@ -2,7 +2,6 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
 import { useXR } from "@react-three/xr";
 import * as THREE from "three";
 import { Text3D, Panel, Button3D, ARENA_COLORS } from "@/components/arena/ui3d";
@@ -17,6 +16,7 @@ import { deveAcionarBotao3D, fonteDoPonteiro, ORDEM_PONTEIRO_UI } from "@/lib/bo
 import { pulsar } from "@/lib/xr-haptica";
 import { MonitorEstudos } from "./MonitorEstudos";
 import layout from "@/lib/sala-estudos-layout.json";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 /**
  * Os quatro itens interativos da mesa: rádio, computador (hub), flashcards e
@@ -114,7 +114,7 @@ function Radio({ revisao = false }: { revisao?: boolean }) {
   const [viaSpotify, setViaSpotify] = useState(false);
   const [reproducao, setReproducao] = useState<spotify.Reproducao | null>(null);
   const [aviso, setAviso] = useState<string>("");
-  const gltf = useGLTF(RADIO_GLB, "/draco/");
+  const gltf = useGLTFVrmed(RADIO_GLB);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
 
   // Desligar ao sair da página (o áudio não pode vazar para outras rotas).
@@ -259,7 +259,7 @@ function Radio({ revisao = false }: { revisao?: boolean }) {
     </group>
   );
 }
-useGLTF.preload(RADIO_GLB, "/draco/");
+useGLTFVrmed.preload(RADIO_GLB);
 
 /* ------------------------------------------------------- COMPUTADOR (HUB) */
 
@@ -273,7 +273,7 @@ const LIVRO_GLB = "/models/props/livro.glb";
 /** Monitor GLB medido e fixado à mão: tela (815×418 un.) vira para +Z,
  *  base no y=0 do grupo. Escala 0.00076 → ~0,42m de altura na mesa. */
 function MonitorGLB() {
-  const gltf = useGLTF(MONITOR_GLB, "/draco/");
+  const gltf = useGLTFVrmed(MONITOR_GLB);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   return (
     <group rotation={[0, -Math.PI / 2, 0]} scale={0.00076}>
@@ -746,7 +746,7 @@ function Livro({
   onFechar,
 }: PropsPainel & { onAbrirTutorDom: () => void; revisao?: boolean }) {
   const inSession = useXR((state) => Boolean(state.session));
-  const gltf = useGLTF(LIVRO_GLB, "/draco/");
+  const gltf = useGLTFVrmed(LIVRO_GLB);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
 
   return (
@@ -774,7 +774,7 @@ function Livro({
     </>
   );
 }
-useGLTF.preload(LIVRO_GLB, "/draco/");
+useGLTFVrmed.preload(LIVRO_GLB);
 
 /* ------------------------------------------------------------------ RAIZ */
 

@@ -498,6 +498,9 @@ export default function LandingPage() {
             <Link href="/privacidade" className="text-muted-foreground hover:text-foreground">
               Privacidade
             </Link>
+            <Link href="/creditos" className="text-muted-foreground hover:text-foreground">
+              Créditos
+            </Link>
           </nav>
         </div>
         <div className="border-t border-border">

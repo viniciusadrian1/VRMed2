@@ -11,6 +11,7 @@ import { ClippingPlaneControls } from "./ClippingPlaneControls";
 import { LayersPanel } from "./LayersPanel";
 import { useDOMImersivo } from "./ContextoDOMXR";
 import { useVRMedStore } from "@/lib/store";
+import { ConteudoCreditos } from "@/components/creditos/ConteudoCreditos";
 
 interface ToolsPanelProps {
   open: boolean;
@@ -40,6 +41,7 @@ export function ToolsPanelContent({ onClose }: { onClose: () => void }) {
           <TabsTrigger value="cortes">Cortes</TabsTrigger>
           <TabsTrigger value="anotacoes">Notas</TabsTrigger>
           <TabsTrigger value="audio">Áudio</TabsTrigger>
+          <TabsTrigger value="creditos">Créditos</TabsTrigger>
         </TabsList>
         <div data-xr-scroll className="min-h-0 flex-1 overflow-y-auto">
           <TabsContent value="camadas" className="mt-0">
@@ -58,6 +60,9 @@ export function ToolsPanelContent({ onClose }: { onClose: () => void }) {
             className="mt-0 data-[state=inactive]:hidden"
           >
             <AudioNarration />
+          </TabsContent>
+          <TabsContent value="creditos" className="mt-0">
+            <ConteudoCreditos compacto />
           </TabsContent>
         </div>
       </Tabs>
