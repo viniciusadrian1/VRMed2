@@ -103,8 +103,13 @@ def image_info(b):
   encoding={143:"etc1s",163:"etc1s",166:"uastc"}.get(model)
   if not encoding:raise ValueError("KTX2 sem ETC1S/UASTC reconhecido.")
   alpha=False
+  # No DFD, bytesPlane1 diferente de zero indica um segundo plano (alfa no ETC1S).
+  if dfd and dfd+22<=len(b) and b[dfd+21]:
+   alpha=True
+  # channelType fica no quarto byte de cada amostra de 16 bytes; o nibble baixo é o canal.
   for o in range(dfd+24,min(dfd+size,len(b))-15,16):
-   if (b[o+3]&15)==1:alpha=True
+   canal=b[o+3]&15
+   if canal in (1,3,4,6,15):alpha=True
   return dict(format="ktx2",w=w,h=h,alpha=alpha,encoding=encoding,levels=levels)
  raise ValueError("Formato de imagem não reconhecido.")
 
@@ -272,7 +277,21 @@ def main():
   try:
    manifesto=json.loads(Path(args.excecoes).read_text())
    prazo=manifesto.get("prazo")
-   permitidos=set(manifesto.get("modelos") or [])
+   entradas=manifesto.get("modelos") or []
+   permitidos=set()
+   campos_plano=("metaTriangulos","metaResolucaoTexturas","tecnica","dataAlvo")
+   for entrada in entradas:
+    if isinstance(entrada,str):
+     raise ValueError(f"exceção sem responsável e plano: {entrada}")
+    arquivo=entrada.get("arquivo")
+    if not arquivo: raise ValueError("exceção sem campo arquivo")
+    if not str(entrada.get("responsavel") or "").strip():
+     raise ValueError(f"{arquivo}: falta responsável")
+    plano=entrada.get("plano") or {}
+    faltando=[c for c in campos_plano if plano.get(c) in (None,"")]
+    if faltando:
+     raise ValueError(f"{arquivo}: plano incompleto ({', '.join(faltando)})")
+    permitidos.add(arquivo)
    atuais=set()
    for a in results:
     for nome,d,hz in selecionados:

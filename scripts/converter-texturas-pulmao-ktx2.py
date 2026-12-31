@@ -5,10 +5,11 @@ Só altera public/models/healthy/pulmao.glb, e somente se a licença nos
 metadados for CC-BY-4.0 (sem NC nem ND). A malha Draco é preservada byte a
 byte: o script troca apenas as imagens e as extensões de textura.
 
-Critério de compressão:
-- baseColor: ETC1S (cor, boa redução de tamanho)
-- normal, metallicRoughness/occlusion e specular: UASTC (mapas de dados e
-  relevo, mais sensíveis a artefato)
+Critério adotado depois da comparação de variantes:
+- baseColor, metallicRoughness/occlusion e specular: ETC1S, 2048
+- normal: UASTC com zstd e RDO, reduzido para 1024
+Essa combinação ficou abaixo de 5 MB e de 45 MiB. As variantes com normal
+UASTC em 2048 ficaram entre 8 e 14 MB.
 
 Dependências externas: ffmpeg (WebP → PNG) e toktx do KTX-Software.
 O arquivo original deve ser guardado antes, por exemplo em
@@ -32,20 +33,20 @@ ALINHAMENTO = 4
 # Índice da imagem no GLB original → papel, codec e função de transferência.
 # Os papéis saíram dos materiais thairoid01lungh_part01/part02.
 MAPAS = {
-    0: {"papel": "baseColor", "codec": "etc1s", "oetf": "srgb"},
-    1: {"papel": "metallicRoughness+occlusion", "codec": "uastc", "oetf": "linear"},
-    2: {"papel": "normal", "codec": "uastc", "oetf": "linear"},
-    3: {"papel": "specular", "codec": "uastc", "oetf": "linear"},
-    4: {"papel": "baseColor", "codec": "etc1s", "oetf": "srgb"},
-    5: {"papel": "metallicRoughness+occlusion", "codec": "uastc", "oetf": "linear"},
-    6: {"papel": "normal", "codec": "uastc", "oetf": "linear"},
-    7: {"papel": "specular", "codec": "uastc", "oetf": "linear"},
+    0: {"papel": "baseColor", "codec": "etc1s", "oetf": "srgb", "lado": 2048},
+    1: {"papel": "metallicRoughness+occlusion", "codec": "etc1s", "oetf": "linear", "lado": 2048},
+    2: {"papel": "normal", "codec": "uastc", "oetf": "linear", "lado": 1024},
+    3: {"papel": "specular", "codec": "etc1s", "oetf": "linear", "lado": 2048},
+    4: {"papel": "baseColor", "codec": "etc1s", "oetf": "srgb", "lado": 2048},
+    5: {"papel": "metallicRoughness+occlusion", "codec": "etc1s", "oetf": "linear", "lado": 2048},
+    6: {"papel": "normal", "codec": "uastc", "oetf": "linear", "lado": 1024},
+    7: {"papel": "specular", "codec": "etc1s", "oetf": "linear", "lado": 2048},
 }
 
 MODIFICACAO = (
-    "Texturas convertidas de WebP 2048x2048 para KTX2/Basis "
-    "(ETC1S nos mapas de cor, UASTC nos mapas de normal, metallicRoughness, "
-    "occlusion e specular), mantendo a resolução. Malha com Draco preservada."
+    "Texturas convertidas de WebP para KTX2/Basis: ETC1S em 2048 nos mapas de "
+    "cor, metallicRoughness, occlusion e specular; UASTC com zstd e RDO nos "
+    "mapas de normal, reduzidos para 1024. Malha com Draco preservada."
 )
 
 
@@ -117,6 +118,19 @@ def webp_para_png(ffmpeg: str, origem: Path, destino: Path) -> None:
     )
 
 
+def redimensionar_png(ffmpeg: str, origem: Path, destino: Path, lado: int) -> None:
+    subprocess.run(
+        [
+            ffmpeg, "-y", "-i", str(origem),
+            "-vf", f"scale={lado}:{lado}:flags=lanczos",
+            "-frames:v", "1", "-update", "1", str(destino),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+    )
+
+
 def png_para_ktx2(toktx: str, origem: Path, destino: Path, codec: str, oetf: str) -> None:
     comando = [
         toktx,
@@ -132,7 +146,8 @@ def png_para_ktx2(toktx: str, origem: Path, destino: Path, codec: str, oetf: str
     if codec == "etc1s":
         comando += ["--clevel", "2", "--qlevel", "192"]
     elif codec == "uastc":
-        comando += ["--uastc_quality", "2", "--zcmp", "18"]
+        # RDO 0,5 preserva melhor o relevo das normais e ainda reduz o arquivo.
+        comando += ["--uastc_quality", "2", "--zcmp", "18", "--uastc_rdo_l", "0.5"]
     else:
         raise SystemExit(f"Codec desconhecido: {codec}")
     comando += [str(destino), str(origem)]
@@ -163,8 +178,15 @@ def converter(origem: Path, destino: Path) -> None:
             webp_path.write_bytes(webp)
             webp_para_png(ffmpeg, webp_path, png_path)
             meta = MAPAS[indice]
-            print(f"Convertendo imagem {indice} ({meta['papel']}) para {meta['codec'].upper()}…")
-            png_para_ktx2(toktx, png_path, ktx_path, meta["codec"], meta["oetf"])
+            origem_ktx = png_path
+            if meta["lado"] != 2048:
+                origem_ktx = tmp_path / f"mapa-{indice}-{meta['lado']}.png"
+                redimensionar_png(ffmpeg, png_path, origem_ktx, meta["lado"])
+            print(
+                f"Convertendo imagem {indice} ({meta['papel']}, {meta['lado']} px) "
+                f"para {meta['codec'].upper()}…"
+            )
+            png_para_ktx2(toktx, origem_ktx, ktx_path, meta["codec"], meta["oetf"])
             ktx2_por_imagem[indice] = ktx_path.read_bytes()
             if ktx2_por_imagem[indice][:12] != b"\xabKTX 20\xbb\r\n\x1a\n":
                 raise SystemExit(f"Saída KTX2 inválida na imagem {indice}.")

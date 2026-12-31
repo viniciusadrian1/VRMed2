@@ -23,7 +23,7 @@ export const CREDITO_PULMAO: CreditoModelo = {
   licenca: "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
   licencaUrl: "http://creativecommons.org/licenses/by/4.0/",
   modificacao:
-    "Texturas convertidas de WebP 2048×2048 para KTX2/Basis (ETC1S nos mapas de cor; UASTC nos mapas de normal, metallicRoughness, occlusion e specular), mantendo a resolução. A malha com compressão Draco foi preservada.",
+    "Texturas convertidas de WebP para KTX2/Basis: ETC1S em 2048 nos mapas de cor, metallicRoughness, occlusion e specular; UASTC com zstd e RDO nos mapas de normal, reduzidos para 1024. A malha com compressão Draco foi preservada.",
 };
 
 export const CREDITOS_MODELOS: CreditoModelo[] = [CREDITO_PULMAO];

@@ -1,21 +1,171 @@
 {
   "prazo": "2027-06-30",
-  "motivo": "Estes GLBs já excediam o orçamento estimado do Quest 2 ou do Quest 3 a 72 Hz antes deste PR. A lista evita quebrar o CI enquanto a otimização segue. Um modelo novo acima do limite, um arquivo inválido ou o prazo vencido falham a checagem. Modelos com licença NC ou ND não devem ser modificados sem autorização.",
+  "motivo": "Modelos que já excediam o orçamento estimado do Quest 2 ou do Quest 3 a 72 Hz. Cada entrada tem responsável e plano. O CI falha se faltar arquivo, responsável ou qualquer campo do plano. Modelos NC ou ND não devem ser otimizados: o plano é substituir por modelo com licença compatível ou obter autorização.",
   "modelos": [
-    "public/models/organs/cranio.glb",
-    "public/models/organs/larynx_muscles.glb",
-    "public/models/organs/parapharyngeal.glb",
-    "public/models/organs/pelvis_ligaments.glb",
-    "public/models/organs/pharynx.glb",
-    "public/models/pathological/rim.glb",
-    "public/models/props/dr-caloni.glb",
-    "public/models/props/dr-chefe.glb",
-    "public/models/props/dra-reis.glb",
-    "public/models/systems/angiology.glb",
-    "public/models/systems/arthrology.glb",
-    "public/models/systems/muscular_insertions.glb",
-    "public/models/systems/myology.glb",
-    "public/models/systems/neurology.glb",
-    "public/models/systems/splanchnology.glb"
+    {
+      "arquivo": "public/models/organs/cranio.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-NC-ND-4.0",
+      "plano": {
+        "metaTriangulos": 1126158,
+        "metaResolucaoTexturas": "não alterar este arquivo",
+        "tecnica": "substituir por modelo com licença compatível ou obter autorização",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/organs/larynx_muscles.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-NC-SA-4.0",
+      "plano": {
+        "metaTriangulos": 247871,
+        "metaResolucaoTexturas": "não alterar este arquivo",
+        "tecnica": "substituir por modelo com licença compatível ou obter autorização",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/organs/parapharyngeal.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-NC-SA-4.0",
+      "plano": {
+        "metaTriangulos": 393205,
+        "metaResolucaoTexturas": "não alterar este arquivo",
+        "tecnica": "substituir por modelo com licença compatível ou obter autorização",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/organs/pharynx.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-NC-SA-4.0",
+      "plano": {
+        "metaTriangulos": 414988,
+        "metaResolucaoTexturas": "não alterar este arquivo",
+        "tecnica": "substituir por modelo com licença compatível ou obter autorização",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/pathological/rim.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-NC-4.0",
+      "plano": {
+        "metaTriangulos": 1425568,
+        "metaResolucaoTexturas": "não alterar este arquivo",
+        "tecnica": "substituir por modelo com licença compatível ou obter autorização",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/organs/pelvis_ligaments.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-4.0",
+      "plano": {
+        "metaTriangulos": 100000,
+        "metaResolucaoTexturas": "sem textura",
+        "tecnica": "reduzir primitivas e triângulos preservando as estruturas nomeadas; sem --simplify-ratio em anatomia",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/props/dr-caloni.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "sem licença nos metadados do GLB",
+      "plano": {
+        "metaTriangulos": 45000,
+        "metaResolucaoTexturas": "1024",
+        "tecnica": "deixar de servir o GLB pesado em public/ e usar a variante dr-caloni-arena.glb, que já tem cerca de 45 mil triângulos",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/props/dr-chefe.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "sem licença nos metadados do GLB",
+      "plano": {
+        "metaTriangulos": 45000,
+        "metaResolucaoTexturas": "1024",
+        "tecnica": "deixar de servir o GLB pesado em public/ e usar a variante dr-chefe-arena.glb, que já tem cerca de 45 mil triângulos",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/props/dra-reis.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "sem licença nos metadados do GLB",
+      "plano": {
+        "metaTriangulos": 45000,
+        "metaResolucaoTexturas": "1024",
+        "tecnica": "deixar de servir o GLB pesado em public/ e usar a variante dra-reis-arena.glb, que já tem cerca de 45 mil triângulos",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/systems/angiology.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-SA-4.0",
+      "plano": {
+        "metaTriangulos": 100000,
+        "metaResolucaoTexturas": "sem textura",
+        "tecnica": "separar o sistema em partes carregáveis e reduzir triângulos sem --simplify-ratio; conferir a licença BY-SA antes de distribuir derivado",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/systems/arthrology.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-4.0",
+      "plano": {
+        "metaTriangulos": 100000,
+        "metaResolucaoTexturas": "sem textura",
+        "tecnica": "separar o sistema em partes carregáveis e reduzir triângulos sem --simplify-ratio em anatomia",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/systems/muscular_insertions.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-SA-4.0",
+      "plano": {
+        "metaTriangulos": 100000,
+        "metaResolucaoTexturas": "sem textura",
+        "tecnica": "separar o sistema em partes carregáveis e reduzir triângulos sem --simplify-ratio; conferir a licença BY-SA antes de distribuir derivado",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/systems/myology.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-SA-4.0",
+      "plano": {
+        "metaTriangulos": 100000,
+        "metaResolucaoTexturas": "sem textura",
+        "tecnica": "manter myology.glb fora do VR e reduzir ou fatiar o sistema sem --simplify-ratio; conferir a licença BY-SA antes de distribuir derivado",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/systems/neurology.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-SA-4.0",
+      "plano": {
+        "metaTriangulos": 100000,
+        "metaResolucaoTexturas": "sem textura",
+        "tecnica": "separar o sistema em partes carregáveis, reduzir primitivas e triângulos sem --simplify-ratio; conferir a licença BY-SA antes de distribuir derivado",
+        "dataAlvo": "2027-03-31"
+      }
+    },
+    {
+      "arquivo": "public/models/systems/splanchnology.glb",
+      "responsavel": "CTO VRMed",
+      "licenca": "CC-BY-SA-4.0",
+      "plano": {
+        "metaTriangulos": 100000,
+        "metaResolucaoTexturas": "sem textura",
+        "tecnica": "separar o sistema em partes carregáveis, reduzir primitivas e triângulos sem --simplify-ratio; conferir a licença BY-SA antes de distribuir derivado",
+        "dataAlvo": "2027-03-31"
+      }
+    }
   ]
 }
