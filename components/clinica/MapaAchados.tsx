@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import type { ThreeEvent } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
+
 import * as THREE from "three";
 import { normalizeContent, prepareModel } from "@/lib/model-utils";
 import { translateMeshName } from "@/lib/anatomy-labels";
 import { XRManipulation } from "@/components/viewer/XRManipulation";
 import { deveAcionarBotao3D } from "@/lib/botao3d-interacao";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 /** Saída do scripts/achados-pulmao.py. */
 export interface AchadosPulmao {
@@ -52,7 +53,7 @@ export function MapaAchados({
   achados: AchadosPulmao;
   onIdentify: (label: string) => void;
 }) {
-  const gltf = useGLTF(mapaGlb, "/draco/");
+  const gltf = useGLTFVrmed(mapaGlb);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   const pivot = useRef<THREE.Group>(null);
   const content = useRef<THREE.Group>(null);

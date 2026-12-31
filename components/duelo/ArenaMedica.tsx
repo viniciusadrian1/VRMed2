@@ -3,13 +3,14 @@
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useXR } from "@react-three/xr";
-import { useGLTF } from "@react-three/drei";
+
 import * as THREE from "three";
 import { Text3D } from "@/components/arena/ui3d";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { sinalDaArena } from "@/lib/duelo-apresentacao";
 import { ESCOLA } from "@/lib/escola-apresentacao";
 import { useEstadoArena } from "./EstadoArena";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 export const CONSOLE_POS: [number, number, number] = [0.85, 0.15, -0.65];
 export const CONSOLE_ROT: [number, number, number] = [0, -0.14, 0];
@@ -66,7 +67,7 @@ export function FaixaReativa({ pos, tam }: { pos: [number, number, number]; tam:
 }
 
 function BancadaAutoral() {
-  const gltf = useGLTF("/models/props/bancada-arena.glb");
+  const gltf = useGLTFVrmed("/models/props/bancada-arena.glb");
   const cena = useMemo(() => {
     const clone = gltf.scene.clone(true);
     clone.traverse((obj) => { if (obj instanceof THREE.Mesh) obj.raycast = SEM_RAYCAST; });
@@ -76,7 +77,7 @@ function BancadaAutoral() {
 }
 
 function PreviaAnatomica({ empilhar }: { empilhar: boolean }) {
-  const gltf = useGLTF("/models/healthy/coracao.glb", "/draco/");
+  const gltf = useGLTFVrmed("/models/healthy/coracao.glb");
   const previa = useMemo(() => {
     const cena = gltf.scene.clone(true);
     cena.updateMatrixWorld(true);

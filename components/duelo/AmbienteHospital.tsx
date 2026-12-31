@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useLayoutEffect, useMemo, useRef } from "react";
-import { useGLTF } from "@react-three/drei";
+
 import * as THREE from "three";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Bloco, ConsoleArena, FaixaReativa, MonitorArena, PalcoAnatomico } from "./ArenaMedica";
@@ -9,6 +9,7 @@ import { EntornoHospital } from "./EntornoHospital";
 import { RetaguardaHospital } from "./RetaguardaHospital";
 import { SinalizacaoCenario } from "./SinalizacaoCenario";
 import { PisoCenario } from "./PisoCenario";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 /**
  * Arena médica do Duelo: bancada anatômica, console de competição e pórtico
@@ -34,7 +35,7 @@ function Prop({
   position: [number, number, number];
   rotationY?: number;
 }) {
-  const gltf = useGLTF(url, "/draco/");
+  const gltf = useGLTFVrmed(url);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   const grupo = useRef<THREE.Group>(null);
 
@@ -169,4 +170,4 @@ export function AmbienteHospital() {
 }
 
 // A cortina antiga fica no acervo; a nova integra o leito no GLB agrupado.
-useGLTF.preload(`${HOSPITAL_DIR}/cadeira-rodas.glb`, "/draco/");
+useGLTFVrmed.preload(`${HOSPITAL_DIR}/cadeira-rodas.glb`);

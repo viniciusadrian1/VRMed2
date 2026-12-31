@@ -1,0 +1,41 @@
+# Primeiro workflow de CI do VRMed2.
+# Lint e build bloqueiam. O orçamento do Quest usa lista de exceções com prazo
+# para não quebrar a integração enquanto 15 modelos ainda excedem os limites.
+
+name: Integração contínua
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  verificar:
+    name: Lint, build e orçamento Quest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Orçamento de assets para Quest
+        run: python3 scripts/verificar-orcamento-quest.py --raiz . --excecoes scripts/excecoes-orcamento-quest.json

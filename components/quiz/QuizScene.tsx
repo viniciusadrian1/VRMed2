@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows, Html, OrbitControls, useGLTF } from "@react-three/drei";
+import { ContactShadows, Html, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { normalizeContent } from "@/lib/model-utils";
 import { getOrganById } from "@/lib/organs";
@@ -13,9 +13,10 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PlaceholderOrgan } from "@/components/viewer/PlaceholderOrgan";
 import { SafeEnvironment } from "@/components/viewer/SafeEnvironment";
 import type { Annotation } from "@/types";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 function QuizGLB({ path }: { path: string }) {
-  const { scene } = useGLTF(path, "/draco/");
+  const { scene } = useGLTFVrmed(path);
   const cloned = useMemo(() => scene.clone(true), [scene]);
   const ref = useRef<THREE.Group>(null);
   useEffect(() => {
@@ -54,7 +55,7 @@ function QuizModel({ path }: { path: string }) {
       <ErrorBoundary
         key={path}
         fallback={<PlaceholderOrgan />}
-        onError={() => useGLTF.clear(path)}
+        onError={() => useGLTFVrmed.clear(path)}
       >
         <Suspense fallback={null}>
           <QuizGLB path={path} />

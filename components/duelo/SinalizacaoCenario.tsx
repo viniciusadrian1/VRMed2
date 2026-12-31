@@ -1,16 +1,17 @@
 "use client";
 
 import { Suspense, useLayoutEffect, useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
+
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 const SEM_RAYCAST = () => null;
 type Sala = "hospital" | "escola";
 
 function PlacasExportadas({ sala }: { sala: Sala }) {
-  const { scene } = useGLTF(`/models/props/sinalizacao-${sala}.glb`);
+  const { scene } = useGLTFVrmed(`/models/props/sinalizacao-${sala}.glb`);
   const gl = useThree((s) => s.gl);
   useLayoutEffect(() => {
     // Filtro limitado para leitura oblíqua, aplicado uma vez à textura em cache.

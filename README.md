@@ -248,6 +248,7 @@ app/                      Rotas (App Router)
   quiz/                   Modo quiz
   history/                Histórico de sessões
   privacidade/            Política de privacidade (LGPD)
+  creditos/               Atribuição dos modelos 3D de terceiros
   admin/                  Painel do pesquisador (protegido)
   api/chat/               Endpoint do chat (streaming)
   api/feedback/           Endpoint de feedback
@@ -304,6 +305,9 @@ Pontos em que a implementação ajustou ou interpretou a especificação:
 - **Modelos de demonstração:** enquanto não há arquivos `.glb`, todo o
   visualizador funciona com modelos procedurais — assim a IC pode validar a
   experiência antes de produzir os modelos definitivos.
+- **KTX2/Basis:** o pulmão saudável usa texturas KTX2. O transcodificador
+  Basis fica em `public/basis/`, como o Draco em `public/draco/`. A atribuição
+  CC-BY-4.0 está em [`CREDITOS.md`](CREDITOS.md) e em `/creditos`.
 - **Sistemas e órgãos:** o catálogo aceita dois tipos de modelo. _Sistemas_
   (corpo inteiro, em `models/systems/`) têm as camadas agrupadas por **tecido**,
   via material — útil para modelos cujas malhas não têm nomes anatômicos.

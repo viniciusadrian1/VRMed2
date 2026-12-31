@@ -10,7 +10,7 @@ import {
   type RefObject,
 } from "react";
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
-import { OrbitControls, useGLTF } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import { XR, XROrigin, useXR } from "@react-three/xr";
 import { SairDoVR } from "@/components/xr/SairDoVR";
 import * as THREE from "three";
@@ -29,6 +29,7 @@ import { Text3D } from "@/components/arena/ui3d";
 import { useMounted } from "@/hooks/use-mounted";
 import { MapaAchados, type AchadosPulmao } from "./MapaAchados";
 import type { CasoClinico } from "./ClinicaApp";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 const FLOOR_Y = -1.3;
 
@@ -75,7 +76,7 @@ function ModeloPaciente({
   onIdentify: (label: string) => void;
   onCarregado: (info: { temCamaras: boolean }) => void;
 }) {
-  const gltf = useGLTF(glb, "/draco/");
+  const gltf = useGLTFVrmed(glb);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   const pivot = useRef<THREE.Group>(null);
   const content = useRef<THREE.Group>(null);

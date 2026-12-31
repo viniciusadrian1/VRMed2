@@ -11,7 +11,7 @@ import {
 } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useXR, useXRInputSourceState } from "@react-three/xr";
-import { useGLTF } from "@react-three/drei";
+
 import * as THREE from "three";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import {
@@ -59,6 +59,7 @@ import {
   type VisaoSala,
 } from "@/lib/duelo-salas";
 import type { DueloOnline } from "./useDueloOnline";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 /**
  * Duelo 1x1 (Modo 2 do plano multi-modo): contra BOT ou contra outra pessoa.
@@ -394,7 +395,7 @@ function ModeloRodada({
   resultado?: ResultadoRodada;
 }) {
   const caminho = rodada.tipo === "estrutura" ? LARINGE : rodada.modelo!;
-  const gltf = useGLTF(caminho, "/draco/");
+  const gltf = useGLTFVrmed(caminho);
   const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   // Três grupos aninhados (padrão do ArenaModel): o de fora carrega a escala
   // de projeto, o do meio gira, e o de dentro recebe normalizeContent — que
@@ -632,7 +633,7 @@ export function DueloGame({
   const vibrar = (forca: number, ms: number) => pulsar(fonteRef.current, forca, ms);
   const empilhar = retrato && !naSessao;
   // A laringe carrega no menu; o desafio marcado usa estruturas reais dela.
-  const laringe = useGLTF(LARINGE, "/draco/");
+  const laringe = useGLTFVrmed(LARINGE);
   // Pontos medidos no clone normalizado e solto da cena — mesma normalização
   // do ModeloRodada, então a posição já é a do espaço local do spinner.
   const estruturas = useMemo(() => {
@@ -1997,5 +1998,5 @@ export function DueloGame({
   );
 }
 
-useGLTF.preload(LARINGE, "/draco/");
-for (const organ of ORGAOS_DUELO) useGLTF.preload(organ.modelPath, "/draco/");
+useGLTFVrmed.preload(LARINGE);
+for (const organ of ORGAOS_DUELO) useGLTFVrmed.preload(organ.modelPath);

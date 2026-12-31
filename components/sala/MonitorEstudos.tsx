@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useMemo, useState } from "react";
-import { useGLTF } from "@react-three/drei";
+
 import { useXR } from "@react-three/xr";
 import { Text3D } from "@/components/arena/ui3d";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -11,12 +11,13 @@ import { sairENavegar } from "@/lib/xr-sessao";
 import { MODOS_ESTUDO, TELA_ESTUDO, BOTAO_ESTUDO, posicaoModoEstudo } from "@/lib/sala-monitor";
 import layout from "@/lib/sala-estudos-layout.json";
 import { BotaoMonitor as BotaoTela } from "./BotaoMonitor";
+import { useGLTFVrmed } from "@/hooks/use-gltf-vrmed";
 
 const CompararNoMonitor = lazy(() => import("./CompararNoMonitor").then((m) => ({ default: m.CompararNoMonitor })));
 const QuizNoMonitor = lazy(() => import("./QuizNoMonitor").then((m) => ({ default: m.QuizNoMonitor })));
 
 function Carcassa() {
-  const { scene } = useGLTF(layout.monitor);
+  const { scene } = useGLTFVrmed(layout.monitor);
   const copia = useMemo(() => scene.clone(true), [scene]);
   return <primitive object={copia} />;
 }
@@ -27,7 +28,6 @@ function CarcassaReserva() {
     <meshStandardMaterial color="#273234" roughness={.75} />
   </mesh>;
 }
-
 
 /** A tela é parte do monitor: respeita profundidade e perspectiva, sem HTML capturado. */
 export function MonitorEstudos({ aberto, onAbrir, onFechar }: {
